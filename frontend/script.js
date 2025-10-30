@@ -1,6 +1,5 @@
 // frontend/script.js
-
-const API_BASE_URL = 'http://127.0.0.1:8000/api'; // Your Django backend API URL
+const API_BASE_URL = 'https://vibechat-d8pu.onrender.com/api'; // <-- THIS LINE WAS CHANGED
 
 // --- DOM Elements ---
 const authSection = document.getElementById('auth-section');
