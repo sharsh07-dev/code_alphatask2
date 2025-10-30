@@ -9,9 +9,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent # Use Path(file)
 
 SECRET_KEY = 'django-insecure-@#your-dummy-secret-key-for-dev!*&' # Dummy key for dev
 
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['*'] # Allows access from any host during development
+ALLOWED_HOSTS = ['vibechat-d8pu.onrender.com'] # Allows access from any host during development
 
 
 INSTALLED_APPS = [
@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    
 
     # Third-party apps
     'rest_framework',
@@ -40,6 +41,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'mysocialapp_backend.urls'
@@ -125,4 +127,5 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticatedOrReadOnly',
     ],
-}
+}# Allow requests from any domain
+CORS_ALLOW_ALL_ORIGINS = True
